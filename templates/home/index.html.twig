@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section class="hero" data-section="hero" aria-labelledby="hero-title">
+    <div class="stage" data-view="hero">
+        <div class="hero__copy" data-hero-first>
+            <h1 id="hero-title"><span>The art of</span> <span>effortless</span> <span>travel</span></h1>
+            <p>Cases built for journeys worth remembering.</p>
+            <a class="button" href="#collections">Shop the collection</a>
+        </div>
+        <p class="hero__copy hero__second" data-hero-second>Pressed in six bands. Closed as one.</p>
+    </div>
+</section>
+
+<section class="collections" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+        <h2 class="title title--center" id="collections-title">Collections</h2>
+        <div class="collections__grid">
+            {% for line in lines %}
+                <article class="line" data-card>
+                    <div class="line__view" data-view="line" data-line="{{ line.slug }}"><span class="line__number layer" aria-hidden="true">{{ loop.index }}</span></div>
+                    <div class="line__body layer">
+                        <h3>{{ line.name }}</h3>
+                        <p>{{ line.summary }}</p>
+                        <a class="button button--small" href="{{ path('product', {slug: line.lead}) }}">View {{ line.name }}</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="explode" id="craft" data-section="explode" aria-labelledby="explode-title">
+    <div class="stage" data-view="explode">
+        <div class="explode__copy">
+            <h2 class="title" id="explode-title">Engineering excellence</h2>
+            <p>Four layers, each doing one job. Nothing is glued, so anything can be replaced.</p>
+            <ol class="layers" data-layers>
+                <li>Front shell</li>
+                <li>Padded lining</li>
+                <li>Twin frame rails</li>
+                <li>Back shell and spinners</li>
+            </ol>
+            <a class="button" href="#interior">Look inside</a>
+        </div>
+    </div>
+</section>
+
+<section class="interior" id="interior" data-section="interior" aria-labelledby="interior-title">
+    <div class="interior__head layer">
+        <h2 class="title title--center" id="interior-title">Everything in its place</h2>
+        <p>Select a detail to move closer, and again to step back.</p>
+    </div>
+    <div class="interior__stage layer" data-interior>
+        <div class="interior__view" data-view="interior"></div>
+        <svg class="leaders" aria-hidden="true" data-leaders></svg>
+        {% set details = [
+            {key: 'handle', name: 'Two-stage handle', text: 'Locks at two heights and drops flush with the lid.'},
+            {key: 'wheel', name: 'Silent spinners', text: 'Eight soft tyres on four sealed bearings.'},
+            {key: 'divider', name: 'Zipped divider', text: 'Keeps one side shut while you unpack the other.'},
+            {key: 'latch', name: 'Keyed latches', text: 'Two closures, one key, and no zip to split.'},
+        ] %}
+        {% for d in details %}
+            <button class="detail detail--{{ d.key }}" type="button" aria-pressed="false" data-detail="{{ d.key }}">
+                <span class="loupe" data-view="loupe" data-anchor="{{ d.key }}"></span>
+                <span class="detail__text"><strong>{{ d.name }}</strong><span>{{ d.text }}</span></span>
+            </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="products" id="cases" aria-labelledby="products-title">
+    <div class="wrap">
+        <div class="products__head layer">
+            <h2 class="title" id="products-title">The cases</h2>
+            <div class="arrows">
+                <button class="icon-button" type="button" data-prev aria-label="Previous cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                <button class="icon-button" type="button" data-next aria-label="Next cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+        </div>
+        <div class="track" data-track tabindex="0" role="group" aria-label="All cases, scrollable">
+            {% for product in products %}{% include 'partials/_card.html.twig' %}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="terminal" id="journeys" data-section="terminal" aria-labelledby="terminal-title">
+    <div class="stage stage--static" data-view="terminal">
+        <div class="terminal__copy">
+            <h2 class="title" id="terminal-title">Beyond the destination</h2>
+            <p data-route role="status">Choose a city to draw the route from Tunis.</p>
+            <div class="cities" role="group" aria-label="Destinations">
+                {% for d in destinations|filter(d => not (d.home ?? false)) %}
+                    <button type="button" aria-pressed="false" data-city="{{ d.code }}">{{ d.city }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__inner layer">
+        <h2 class="title title--center" id="contact-title">Where are you going next?</h2>
+        <p>Tell us about the trip and we will suggest a case for it.</p>
+        <form class="form" data-contact novalidate>
+            <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+            <p class="error" data-error="email"></p>
+            <label>Your trip<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+            <p class="error" data-error="message"></p>
+            <button class="button button--dark" type="submit">Send message</button>
+            <p class="form__status" role="status" data-status></p>
+        </form>
+    </div>
+</section>
+{% endblock %}

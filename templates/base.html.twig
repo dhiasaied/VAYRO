@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js"{{ app.debug ? ' data-debug' }}>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#0a1220">
+        <meta name="description" content="{% block description %}VAYRO makes ribbed aluminium, polycarbonate and leather travel cases. Take one apart in 3D, open it, choose a finish and see where it could go.{% endblock %}">
+        <title>{% block title %}VAYRO | Travel cases{% endblock %}</title>
+        <link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
+        <link rel="preload" href="{{ asset('fonts/marcellus.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ asset('fonts/figtree.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <script>document.documentElement.className = 'js is-loading';</script>
+        {{ importmap('app') }}
+    </head>
+    <body data-page="{% block page %}home{% endblock %}">
+        <a class="skip" href="#main">Skip to content</a>
+        <div class="loader" role="status" data-loader>
+            <span class="loader__name">VAYRO</span>
+            <span class="loader__bar"><i data-loader-bar></i></span>
+            <span class="visually-hidden">Loading the 3D scenes</span>
+        </div>
+        <div class="gl" aria-hidden="true"><canvas data-canvas></canvas></div>
+        {% include 'partials/_header.html.twig' %}
+        <main id="main">{% block body %}{% endblock %}</main>
+        {% include 'partials/_footer.html.twig' %}
+        {% include 'partials/_bag.html.twig' %}
+        <script type="application/json" id="catalog">{{ catalog()|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+    </body>
+</html>

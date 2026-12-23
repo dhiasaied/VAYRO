@@ -1,0 +1,10 @@
+<fieldset class="swatches" data-swatches>
+    <legend class="visually-hidden">Finish for {{ product.name }}</legend>
+    {% for key in product.finishes %}
+        {% set f = finish(key) %}
+        <label class="swatch" title="{{ f.name }}">
+            <input type="radio" name="{{ prefix }}-{{ product.slug }}" value="{{ key }}" {{ loop.first ? 'checked' }}>
+            <span style="--c: {{ f.color }}"></span><em class="visually-hidden">{{ f.name }}</em>
+        </label>
+    {% endfor %}
+</fieldset>

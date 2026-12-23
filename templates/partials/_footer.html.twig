@@ -1,0 +1,18 @@
+{% set home = path('home') %}
+<footer class="footer layer">
+    <div class="footer__grid">
+        <p class="wordmark">VAYRO</p>
+        <nav aria-label="Cases">
+            <h2>Cases</h2>
+            {% for p in catalog().products %}<a href="{{ path('product', {slug: p.slug}) }}">{{ p.name }}</a>{% endfor %}
+        </nav>
+        <nav aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="{{ home }}#collections">Collections</a>
+            <a href="{{ home }}#craft">Our craft</a>
+            <a href="{{ home }}#journeys">Journeys</a>
+            <a href="{{ home }}#contact">Contact</a>
+        </nav>
+    </div>
+    <p class="footer__note">VAYRO is a concept brand. Orders are recorded, never charged.</p>
+</footer>

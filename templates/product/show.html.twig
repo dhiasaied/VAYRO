@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} | VAYRO{% endblock %}
+{% block description %}{{ product.summary }}{% endblock %}
+{% block page %}product{% endblock %}
+
+{% block body %}
+<section class="detail-page" data-product="{{ product.slug }}">
+    <div class="viewer" data-view="viewer" data-slug="{{ product.slug }}" tabindex="0" role="group" aria-label="3D model of the {{ product.name }}. Drag or use the left and right arrow keys to turn it.">
+        <div class="viewer__tools" role="group" aria-label="Model controls">
+            {% if product.pose != 'pair' %}<button type="button" aria-pressed="false" data-act="open">Open</button>{% endif %}
+            <button type="button" aria-pressed="true" data-act="handle">Handle</button>
+            {% if product.pose != 'pair' %}<button type="button" aria-pressed="false" data-act="explode">Take apart</button>{% endif %}
+        </div>
+    </div>
+    <div class="info">
+        <h1 class="title">{{ product.name }}</h1>
+        <p class="info__summary">{{ product.summary }}</p>
+        <p class="price price--large">{{ product.price|money }}</p>
+        <p class="info__finish">Finish: <span data-finish-name>{{ finish(product.finishes[0]).name }}</span></p>
+        {% include 'partials/_swatches.html.twig' with {prefix: 'page'} %}
+        <button class="button button--wide" type="button" data-add="{{ product.slug }}">Add to bag</button>
+        <dl class="specs">
+            <div><dt>Size</dt><dd>{{ product.size.height }} × {{ product.size.width }} × {{ product.size.depth }} cm</dd></div>
+            <div><dt>Volume</dt><dd>{{ product.litres }} litres</dd></div>
+            <div><dt>Weight</dt><dd>{{ product.weight }} kg</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="products products--others" aria-labelledby="others-title">
+    <div class="wrap">
+        <h2 class="title layer" id="others-title">Other cases</h2>
+        <div class="track" data-track>
+            {% for other in others %}{% include 'partials/_card.html.twig' with {product: other} %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

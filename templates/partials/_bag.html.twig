@@ -1,0 +1,21 @@
+<dialog class="bag" data-bag aria-labelledby="bag-title">
+    <div class="bag__head">
+        <h2 id="bag-title">Your bag</h2>
+        <button class="icon-button" type="button" data-bag-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bag__body" data-lenis-prevent>
+        <ul class="bag__lines" data-bag-lines></ul>
+        <p class="bag__empty" data-bag-empty>Nothing packed yet. Pick a case and a finish to start.</p>
+        <form class="form" data-order novalidate hidden>
+            <p class="bag__total"><span>Total</span><strong data-bag-total></strong></p>
+            <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+            <p class="error" data-error="name"></p>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <p class="error" data-error="email"></p>
+            <p class="error" data-error="items"></p>
+            <button class="button button--dark" type="submit">Place order</button>
+            <p class="hint">No payment is taken on this site.</p>
+        </form>
+        <p class="bag__done" data-order-done role="status" tabindex="-1" hidden></p>
+    </div>
+</dialog>

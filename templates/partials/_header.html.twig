@@ -1,0 +1,17 @@
+{% set home = path('home') %}
+<header class="header">
+    <a class="wordmark" href="{{ home }}">VAYRO</a>
+    <nav class="nav" id="nav" aria-label="Main">
+        <a href="{{ home }}#collections">Collections</a>
+        <a href="{{ home }}#craft">Our craft</a>
+        <a href="{{ home }}#journeys">Journeys</a>
+        <a href="{{ home }}#contact">Contact</a>
+    </nav>
+    <button class="icon-button" type="button" data-bag-open aria-label="Open bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="bag-count" data-bag-count hidden></span>
+    </button>
+    <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="nav" data-menu aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+</header>

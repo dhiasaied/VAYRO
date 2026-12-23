@@ -1,0 +1,12 @@
+<article class="card" data-card data-product="{{ product.slug }}">
+    <a class="card__view" href="{{ path('product', {slug: product.slug}) }}" data-view="product" data-slug="{{ product.slug }}" tabindex="-1" aria-hidden="true"></a>
+    <div class="card__body">
+        <h3><a href="{{ path('product', {slug: product.slug}) }}">{{ product.name }}</a></h3>
+        <p>{{ product.summary }}</p>
+        {% include 'partials/_swatches.html.twig' with {prefix: 'card'} %}
+        <div class="card__foot">
+            <span class="price">{{ product.price|money }}</span>
+            <button class="button button--line" type="button" data-add="{{ product.slug }}">Add to bag</button>
+        </div>
+    </div>
+</article>

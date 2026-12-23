@@ -1,0 +1,37 @@
+{
+  "currency": "EUR",
+  "lines": [
+    {"slug": "meridian", "name": "Meridian", "summary": "Pressed aluminium, ribbed by hand-set dies.", "lead": "meridian-cabin", "finish": "champagne", "set": "linen"},
+    {"slug": "nocturne", "name": "Nocturne", "summary": "Deep-panelled polycarbonate that flexes and returns.", "lead": "nocturne-voyager", "finish": "onyx", "set": "shutter"},
+    {"slug": "heritage", "name": "Heritage", "summary": "Full-grain hide over a birch frame, belted twice.", "lead": "heritage-trunk", "finish": "cognac", "set": "chalk"}
+  ],
+  "finishes": {
+    "champagne": {"name": "Champagne", "color": "#c8ae96", "kind": "metal"},
+    "silver": {"name": "Silver", "color": "#c9ccd0", "kind": "metal"},
+    "graphite": {"name": "Graphite", "color": "#565a61", "kind": "metal"},
+    "midnight": {"name": "Midnight", "color": "#20375c", "kind": "metal"},
+    "onyx": {"name": "Onyx", "color": "#15171b", "kind": "gloss"},
+    "ivory": {"name": "Ivory", "color": "#e4dccd", "kind": "gloss"},
+    "harbour": {"name": "Harbour", "color": "#1d3a5f", "kind": "gloss"},
+    "cognac": {"name": "Cognac", "color": "#6b3219", "kind": "leather"},
+    "espresso": {"name": "Espresso", "color": "#2e1c14", "kind": "leather"}
+  },
+  "products": [
+    {"slug": "meridian-cabin", "line": "meridian", "name": "Meridian Cabin", "price": 69000, "size": {"width": 38, "height": 55, "depth": 23}, "litres": 36, "weight": 4.2, "summary": "The overhead-bin case. Pressed ribs, two latches, no zip.", "finishes": ["champagne", "silver", "graphite", "midnight"], "style": "ribbed", "set": "halo", "pose": "stand"},
+    {"slug": "meridian-voyager", "line": "meridian", "name": "Meridian Voyager", "price": 94000, "size": {"width": 50, "height": 74, "depth": 28}, "litres": 84, "weight": 6.1, "summary": "Two weeks of packing, laid flat and strapped down.", "finishes": ["champagne", "graphite", "silver"], "style": "ribbed", "set": "black", "pose": "open"},
+    {"slug": "meridian-pair", "line": "meridian", "name": "Meridian Pair", "price": 149000, "size": {"width": 38, "height": 55, "depth": 23}, "litres": 72, "weight": 8.4, "summary": "Two cabin cases, one finish each, for journeys made together.", "finishes": ["silver", "champagne", "graphite"], "companion": "midnight", "style": "ribbed", "set": "sand", "pose": "pair"},
+    {"slug": "nocturne-cabin", "line": "nocturne", "name": "Nocturne Cabin", "price": 42000, "size": {"width": 38, "height": 55, "depth": 23}, "litres": 38, "weight": 3.1, "summary": "The light one. Polycarbonate panels with a wet-gloss finish.", "finishes": ["ivory", "onyx", "harbour"], "style": "panel", "set": "linen", "pose": "stand"},
+    {"slug": "nocturne-voyager", "line": "nocturne", "name": "Nocturne Voyager", "price": 56000, "size": {"width": 50, "height": 72, "depth": 28}, "litres": 88, "weight": 4.6, "summary": "Checked-size volume that still weighs less than a cabin trunk.", "finishes": ["onyx", "harbour", "ivory"], "style": "panel", "set": "shutter", "pose": "stand"},
+    {"slug": "heritage-trunk", "line": "heritage", "name": "Heritage Trunk", "price": 118000, "size": {"width": 42, "height": 54, "depth": 24}, "litres": 40, "weight": 5.4, "summary": "Saddle-stitched hide that darkens with every departure.", "finishes": ["cognac", "espresso"], "style": "leather", "set": "chalk", "pose": "stand"}
+  ],
+  "destinations": [
+    {"code": "TUN", "city": "Tunis", "lat": 36.85, "lon": 10.23, "home": true},
+    {"code": "CDG", "city": "Paris", "lat": 49.01, "lon": 2.55},
+    {"code": "JFK", "city": "New York", "lat": 40.64, "lon": -73.78},
+    {"code": "GRU", "city": "São Paulo", "lat": -23.43, "lon": -46.47},
+    {"code": "CPT", "city": "Cape Town", "lat": -33.97, "lon": 18.6},
+    {"code": "DXB", "city": "Dubai", "lat": 25.25, "lon": 55.36},
+    {"code": "HND", "city": "Tokyo", "lat": 35.55, "lon": 139.78},
+    {"code": "SYD", "city": "Sydney", "lat": -33.95, "lon": 151.18}
+  ]
+}
